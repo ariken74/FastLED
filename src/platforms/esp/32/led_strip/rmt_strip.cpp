@@ -36,17 +36,8 @@ class RmtLedStrip : public IRmtLedStrip {
 public:
     RmtLedStrip(uint16_t T0H, uint16_t T0L, uint16_t T1H, uint16_t T1L, uint32_t TRESET,
                 int pin, uint32_t max_leds, bool is_rgbw)
-        : mT0H(T0H),
-          mT0L(T0L),
-          mT1H(T1H),
-          mT1L(T1L),
-          mTRESET(TRESET),
-          mIsRgbw(is_rgbw),
-          mPin(pin),
-          mMaxLeds(max_leds) {
-        const uint8_t bytes_per_pixel = is_rgbw ? 4 : 3;
-        mBuffer = static_cast<uint8_t*>(calloc(max_leds, bytes_per_pixel));
-    }
+        
+    {}
 
     void acquire_rmt() {
         assert(!mLedStrip);
